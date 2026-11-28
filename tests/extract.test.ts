@@ -30,6 +30,16 @@ describe("extractSuggestions via parseHtml", () => {
     expect(suggestionsToFormValues(s)).toMatchObject({ closes_at: "2027-01-31", is_remote: true });
   });
 
+  it("titles a JSON-LD course as Course name (College)", () => {
+    const course = (extra: object) => {
+      const ld = { "@type": "Course", name: "Game Art (BA)", ...extra };
+      return parseHtml(`<script type="application/ld+json">${JSON.stringify(ld)}</script>`, "https://x.example/ba").suggested;
+    };
+    expect(course({ provider: { name: "Example College" } }).title).toBe("Game Art, BA (Example College)");
+    expect(course({ name: "MA Design (ECAL)", provider: { name: "ECAL" } }).title).toBe("MA Design (ECAL)");
+    expect(course({}).title).toBeUndefined();
+  });
+
   it("finds a deadline sentence on an open call and keeps the exact wording", () => {
     const s = parseHtml(`<title>Open call: Light residency</title><p>About the residency.</p><p>The deadline for applications is 15 January 2027. Good luck!</p>`, "https://x.org/call").suggested;
     expect(s).toMatchObject({ type: "opportunity", kind: "residency", deadline: "2027-01-15", deadline_source_text: "The deadline for applications is 15 January 2027." });

@@ -249,7 +249,7 @@ export default function EntryEditor({ mode, initial, hidden, action, places, cou
             <input id="url" name="url" type="url" defaultValue={asText(initial.url)} className="field" />
           </Field>
         )}
-        <Field label="Title" name="title" error={errors.title} wide>
+        <Field label="Title" name="title" error={errors.title} hint={SECTIONS.find((s) => s.slug === slug)?.type === "program" ? "Course name (College)" : undefined} wide>
           <input id="title" name="title" required value={title} onChange={(e) => setTitle(e.target.value)} className="field" />
         </Field>
         <fieldset className="min-w-0 sm:col-span-2">

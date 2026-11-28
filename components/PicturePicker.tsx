@@ -90,7 +90,7 @@ export default function PicturePicker({ pageUrl, selected, onPick }: { pageUrl: 
                             alt=""
                             onLoad={(e) => measure(i.url, e.currentTarget)}
                             onError={() => setSizes((s) => ({ ...s, [i.url]: null }))}
-                            className="h-20 w-full bg-[#8a8a8a] object-contain"
+                            className="h-20 w-full bg-[#767676] object-contain"
                           />
                           <span className="text-micro mt-1 block text-ink-muted">{sizes[i.url] ?? "Loading…"}</span>
                         </button>

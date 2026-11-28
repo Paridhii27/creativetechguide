@@ -7,6 +7,8 @@ import { KINDS, type EntryType } from "./types";
  */
 export interface Suggested {
   type?: EntryType;
+  /** Only set for programmes, when the page names both the course and the college. */
+  title?: string;
   kind?: string;
   organisation_name?: string;
   author?: string;
@@ -96,6 +98,13 @@ const COUNTRY_CODES: Record<string, string> = {
 
 const EMPLOYMENT: Record<string, string> = { full_time: "full_time", part_time: "part_time", contractor: "contract", temporary: "contract", intern: "full_time", freelance: "freelance" };
 
+/** Programme titles read "Course name (College)", with only that one trailing bracket. */
+export function programTitle(course: string, college: string): string {
+  const suffix = `(${college})`;
+  if (course.toLowerCase().endsWith(suffix.toLowerCase())) return course;
+  return `${course.replace(/\s*\(([^()]*)\)$/, ", $1")} ${suffix}`;
+}
+
 function fromJsonLd(objs: Json[]): Suggested {
   const s: Suggested = {};
   for (const o of objs) {
@@ -133,6 +142,9 @@ function fromJsonLd(objs: Json[]): Suggested {
     } else if (has("course", "educationaloccupationalprogram")) {
       s.type ??= "program";
       s.organisation_name ??= nameOf(o.provider);
+      const course = str(o.name);
+      const college = nameOf(o.provider);
+      if (s.type === "program" && course && college) s.title ??= programTitle(course, college);
       if (/online/i.test(JSON.stringify(o.hasCourseInstance ?? o.educationalProgramMode ?? ""))) s.is_remote = true;
       s.deadline ??= isoDate(o.applicationDeadline);
     } else if (has("article", "newsarticle", "blogposting", "scholarlyarticle", "report")) {

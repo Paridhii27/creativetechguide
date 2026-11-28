@@ -1,4 +1,4 @@
-/** Would a picture be lost on Monitor mode's black ground? Pure pixel checks, so they can be tested. */
+/** Would a see-through picture be lost on a black or a white ground? Pure pixel checks, so they can be tested. */
 
 /** Below this relative luminance a colour is hard to make out on black (about 2:1 contrast). */
 const MIN_LUMINANCE = 0.06;
@@ -6,26 +6,60 @@ const MIN_LUMINANCE = 0.06;
 const MIN_TRANSPARENT = 0.05;
 /** Share of the drawn pixels that must stand out for the picture to count as visible. */
 const MIN_BRIGHT = 0.04;
+/** A picture is also lost if at least this share of it is near-black (say, black lettering beside a coloured mark)… */
+const MIN_DARK = 0.4;
+/** …and less than this share is white, which would make it a design meant to be read on black. */
+const MAX_WHITE = 0.05;
+const WHITE_LUMINANCE = 0.8;
 /** Monitor mode shows pictures at this brightness (`--img-filter`). */
 const DIM = 0.9;
+/** Above this relative luminance a colour is hard to make out on white (under about 1.6:1 contrast). */
+const PALE_LUMINANCE = 0.6;
+/** With at least this share of pale drawn pixels, the picture needs a dark ground… */
+const MIN_PALE = 0.5;
+/** …unless this much of it is near-black, which a dark ground would swallow. */
+const MAX_BLACK = 0.05;
 
 const linear = (v: number) => {
-  const c = (v * DIM) / 255;
+  const c = v / 255;
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 };
+const luminance = (rgba: Uint8Array, i: number, brightness = 1) =>
+  0.2126 * linear(rgba[i] * brightness) + 0.7152 * linear(rgba[i + 1] * brightness) + 0.0722 * linear(rgba[i + 2] * brightness);
 
 /** `rgba`: 4 bytes per pixel, alpha not premultiplied. */
 export function isLostOnBlack(rgba: Uint8Array): boolean {
   let drawn = 0;
   let bright = 0;
+  let white = 0;
   for (let i = 0; i < rgba.length; i += 4) {
     const alpha = rgba[i + 3] / 255;
     drawn += alpha;
-    if (0.2126 * linear(rgba[i]) + 0.7152 * linear(rgba[i + 1]) + 0.0722 * linear(rgba[i + 2]) >= MIN_LUMINANCE) bright += alpha;
+    const l = luminance(rgba, i, DIM);
+    if (l >= MIN_LUMINANCE) bright += alpha;
+    if (luminance(rgba, i) >= WHITE_LUMINANCE) white += alpha;
   }
   const pixels = rgba.length / 4;
   if (!pixels || 1 - drawn / pixels < MIN_TRANSPARENT) return false;
-  return !drawn || bright / drawn < MIN_BRIGHT;
+  if (!drawn || bright / drawn < MIN_BRIGHT) return true;
+  return (drawn - bright) / drawn >= MIN_DARK && white / drawn < MAX_WHITE;
+}
+
+/** A white or near-white see-through picture, which would fade into Document mode's white. `rgba` as above. */
+export function isLostOnWhite(rgba: Uint8Array): boolean {
+  let drawn = 0;
+  let pale = 0;
+  let black = 0;
+  for (let i = 0; i < rgba.length; i += 4) {
+    const alpha = rgba[i + 3] / 255;
+    const l = luminance(rgba, i);
+    drawn += alpha;
+    if (l >= PALE_LUMINANCE) pale += alpha;
+    else if (l < MIN_LUMINANCE) black += alpha;
+  }
+  const pixels = rgba.length / 4;
+  if (!drawn || 1 - drawn / pixels < MIN_TRANSPARENT) return false;
+  return pale / drawn >= MIN_PALE && black / drawn < MAX_BLACK;
 }
 
 export type IcoImage = { png: Buffer } | { rgba: Uint8Array; width: number; height: number };

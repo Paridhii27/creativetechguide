@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { saveEntryAction, toggleSavedAction } from "@/app/actions/entries";
 import EntryEditor, { type FormValues } from "@/components/EntryEditor";
+import { Thumb } from "@/components/ui/Thumb";
 import { guessType, suggestionsToFormValues, type Suggested } from "@/lib/extract";
 import { linkProblem, withScheme } from "@/lib/links";
 import type { Discipline, Place } from "@/lib/types";
@@ -150,8 +151,7 @@ export default function AddForm({ initialUrl, places, countries, disciplines, to
       {page && (
         <div className="ticks flex flex-col gap-3 border border-line p-4 sm:flex-row sm:gap-4">
           {page.image_url && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={page.image_url} alt="" className="mode-img aspect-[1.91/1] w-full shrink-0 object-cover sm:aspect-auto sm:h-20 sm:w-32" />
+            <Thumb src={page.image_url} title={page.title || "?"} className="aspect-[1.91/1] w-full shrink-0 sm:aspect-auto sm:h-20 sm:w-32" />
           )}
           <div className="min-w-0 break-words text-body-s">
             <p className="label truncate">{page.site_name ?? new URL(page.url).hostname}</p>

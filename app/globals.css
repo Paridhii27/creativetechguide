@@ -359,6 +359,10 @@ a { text-underline-offset: 3px; }
 
 /* Image grounds: the type tint by default; a mode can replace it with --thumb-ground (Monitor: transparent). */
 .thumb-ground { background: var(--thumb-ground, var(--thumb-tint)); box-shadow: var(--thumb-edge, none); }
+/* White logos need a dark ground: ink with a little of the type colour (solid blue in Blueprint). */
+.thumb-ground.thumb-light { background: var(--thumb-ground, color-mix(in srgb, var(--thumb-swatch, var(--ink)) 18%, var(--ink))); }
+/* The reverse in Monitor: black logos need a light ground, the same mix with Monitor's pale ink. */
+[data-theme="night"] .thumb-dark { background: color-mix(in srgb, var(--thumb-swatch, var(--ink)) 18%, var(--ink)); }
 
 /* Images follow the mode: as-is (Document), dimmed (Monitor), blue duotone (Blueprint; original on hover) */
 .mode-img { filter: var(--img-filter); transition: filter 300ms ease; }
