@@ -25,7 +25,11 @@ export function isViewMode(v: unknown): v is ViewMode {
 /**
  * Runs in <head> before first paint so there's no flash of the wrong mode.
  * Saved choice wins; otherwise Monitor (night) if the system prefers dark, else Document (paper).
+ *
+ * It also keeps the tab icon (public/icons/<mode>.svg) in step with `data-theme`, however that changes. The link is
+ * this script's own, replaced rather than edited so browsers notice; the page declares no other tab icon, and
+ * /favicon.ico covers anything that doesn't run scripts.
  */
-export const VIEW_MODE_SCRIPT = `(function(){try{var m=localStorage.getItem(${JSON.stringify(VIEW_MODE_KEY)});if(${JSON.stringify(
-  VIEW_MODES,
-)}.indexOf(m)<0){m=matchMedia("(prefers-color-scheme: dark)").matches?"night":"paper"}document.documentElement.dataset.theme=m}catch(e){}})();`;
+export const VIEW_MODE_SCRIPT = `(function(){var d=document.documentElement,v=${JSON.stringify(VIEW_MODES)};try{var m=localStorage.getItem(${JSON.stringify(
+  VIEW_MODE_KEY,
+)});if(v.indexOf(m)<0){m=matchMedia("(prefers-color-scheme: dark)").matches?"night":"paper"}d.dataset.theme=m}catch(e){}function icon(){var t=d.dataset.theme;if(v.indexOf(t)<0)return;var h="/icons/"+t+".svg",o=document.getElementById("mode-icon");if(o&&o.getAttribute("href")===h)return;var l=document.createElement("link");l.id="mode-icon";l.rel="icon";l.type="image/svg+xml";l.href=h;if(o)o.remove();document.head.appendChild(l)}new MutationObserver(icon).observe(d,{attributeFilter:["data-theme"]});icon()})();`;

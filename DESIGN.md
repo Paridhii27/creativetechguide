@@ -130,6 +130,9 @@ The five swatches (`--swatch-1…5`) appear throughout the system, always as fil
 - **Bento:** tiles filled with swatch gradients. My Layer's four counts are all coloured (blue, green, red, pink; no mustard), with labels at full strength.
 - The main `--accent` keeps its jobs: active states, urgency, the lens toggle, focus and the nav underline.
 
+### Tab icon
+A globe built from square pixels with three places marked, one per mode (`public/icons/`): Document is ink on white with red places, Monitor white on black with chartreuse, Blueprint reversed (pale and white on blue). It follows the view mode. `/favicon.ico` and the home-screen icon are the Document version. Redraw with `python3 scripts/make-icons.py`.
+
 ### Images per mode
 - Document: images as they are, on `--surface`.
 - White logos: a see-through picture that is mostly white or very pale (checked by `/api/logo-tone`) sits on a dark ground in Document (ink with a little of the type colour) and on solid blue in Blueprint, shown whole rather than cropped.
