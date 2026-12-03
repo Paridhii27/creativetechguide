@@ -2,13 +2,16 @@
  * Seed the catalogue from seed/*.csv.
  *   npm run seed            real entries + taxonomy
  *   npm run seed -- --demo  also load seed/demo/*.csv (clearly labelled fake jobs/calls/programmes with dates)
- * Idempotent: public entries are matched on url and updated.
+ * Idempotent: public entries are matched on url and updated. Archived and rejected entries keep their status
+ * (see reseedStatus in lib/archive-expired.ts).
  */
 import { config } from "dotenv";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { parse } from "csv-parse/sync";
 import { createAdminClient } from "../lib/supabase/admin";
+import { reseedStatus } from "../lib/archive-expired";
+import type { EntryType, Status } from "../lib/types";
 import { addDays } from "../lib/dates";
 import { slugify } from "../lib/lens";
 
@@ -50,15 +53,21 @@ async function main() {
 
   const geo = (city?: string, country?: string) => {
     const p = places.find((x) => x.city === city && (!country || x.country === country));
-    return { city: str(city), state: p?.state ?? null, country: str(country) ?? p?.country ?? null, region: p?.region ?? null, lat: p?.lat ?? null, lng: p?.lng ?? null };
+    return { city: str(city), state: p?.state ?? null, country: str(country) ?? p?.country ?? null, region: p?.region ?? countries.find((c) => c.name === country)?.region ?? null, lat: p?.lat ?? null, lng: p?.lng ?? null };
   };
 
   const orgIds = new Map<string, string>();
+  const keptStatus: string[] = [];
 
   async function upsertEntry(e: Record<string, unknown>): Promise<string> {
     const row: Record<string, unknown> = { visibility: "public", status: "approved", source: "manual", owner_id: null, ...e };
-    const existing = await must(db.from("entries").select("id").eq("url", String(row.url)).eq("visibility", "public").maybeSingle(), "lookup");
+    const existing = await must(db.from("entries").select("id, type, status, data").eq("url", String(row.url)).eq("visibility", "public").maybeSingle(), "lookup");
     if (existing) {
+      const current = existing as { type: EntryType; status: Status; data: Record<string, unknown> };
+      if (current.status !== "approved" && !reseedStatus(current, row.data as Record<string, unknown>)) {
+        delete row.status;
+        keptStatus.push(`${current.status}: ${row.title}`);
+      }
       await must(db.from("entries").update(row).eq("id", existing.id), `update ${row.title}`);
       return existing.id;
     }
@@ -145,6 +154,7 @@ async function main() {
       }),
     });
   }
+  if (keptStatus.length) console.log(`left as they were (not re-approved):\n  ${keptStatus.join("\n  ")}`);
   console.log(`entries: ${orgs.length} orgs, ${programs.length} programmes, ${resources.length} resources, ${events.length} events, ${opps.length} open calls, ${jobs.length} jobs`);
 
   if (!demo) return;

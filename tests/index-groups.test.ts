@@ -31,6 +31,15 @@ describe("groupByDeadline", () => {
     expect(g.flatMap((x) => x.items)).toEqual(rows);
   });
 
+  it("keeps keys unique when a band comes round again", () => {
+    const labels = { ...DEFAULT_BAND_LABELS, ongoing: "On now" };
+    const rows = [e("2026-10-01"), e("2026-11-01", "Germany", { end_date: "2026-12-01" }), e("2026-11-02"), e("2026-11-03")];
+    const g = groupByDeadline(rows, GLOBAL_LENS, { now, labels });
+    expect(g.map((x) => [x.title, x.items.length])).toEqual([["Past", 1], ["On now", 1], ["Past", 2]]);
+    expect(new Set(g.map((x) => x.key)).size).toBe(3);
+    expect(g[1].key.endsWith("ongoing")).toBe(true);
+  });
+
   it("splits by relevance bucket in a place lens", () => {
     const rows = [e("2026-11-27", "India"), e("2026-11-26", "Germany", { open_worldwide: true }), e("2026-11-28", "Germany")];
     const g = groupByDeadline(rows, INDIA, { now });

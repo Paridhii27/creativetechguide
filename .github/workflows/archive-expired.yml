@@ -1,0 +1,35 @@
+name: Archive expired entries
+
+on:
+  schedule:
+    # Daily, just after the previous date has ended in every time zone (12:00 UTC).
+    - cron: "17 12 * * *"
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Make the changes (otherwise only list them)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: archive-expired
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run archive-expired -- $APPLY
+        env:
+          APPLY: ${{ (github.event_name == 'schedule' || inputs.apply) && '--apply' || '' }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

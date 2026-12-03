@@ -7,7 +7,6 @@ Processing,https://processing.org,Flexible software sketchbook and language for 
 openFrameworks,https://openframeworks.cc,Open source C++ toolkit for creative coding.,tool,,,,true,creative-coding|installation|generative-art|interaction-design|3d-real-time|physical-computing|data-visualisation|sound-music-tech,,,false
 TouchDesigner,https://derivative.ca,Node-based visual programming environment for real-time interactive multimedia.,tool,,Derivative,,,creative-coding|projection-mapping|installation|generative-art|interaction-design|3d-real-time|experience-design|data-visualisation|sound-music-tech|physical-computing|ai,,,false
 Are.na,https://www.are.na,Platform for collecting and connecting ideas; widely used by designers and artists for research.,community,,,,,research,,,true
-Design Fabric,https://designfabric.in,"Indian publication covering design, art and culture.",magazine,,,,true,experience-design|research,Mumbai,India,false
 Leonardo,https://direct.mit.edu/leon,"Journal of the International Society for the Arts, Sciences and Technology.",journal,,MIT Press,bimonthly,false,research,,,true
 awesome-creative-technology,https://github.com/j0hnm4r5/awesome-creative-technology,"Community-curated list of creative technology resources, studios, tools and courses.",directory,,,,true,creative-coding|research,,,true
 Ars Electronica Archive,https://ars.electronica.art/archive/de/,"Archive of Prix Ars Electronica entries, festival programmes and media art since 1979.",archive,,Ars Electronica,,true,research|installation,Linz,Austria,false
@@ -26,7 +25,7 @@ Kadenze,https://www.kadenze.com,Online courses in art and creative technology fr
 ml5.js,https://ml5js.org,"Friendly machine-learning library for the web, built on TensorFlow.js.",tool,,,,true,ai|machine-learning|creative-coding|interaction-design|web-development,,,false
 Programming Design Systems,https://programmingdesignsystems.com,Free online book by Rune Madsen on graphic design with code.,book,Rune Madsen,,,true,creative-coding|generative-art,,,true
 Generative Design,http://www.generative-gestaltung.de,"Book and code examples on generative design with p5.js, by Groß, Bohnacker, Laub and Lazzeroni.",book,"Hartmut Bohnacker, Benedikt Groß, Julia Laub, Claudius Lazzeroni",Princeton Architectural Press,,false,generative-art|creative-coding,,,true
-vvvv,https://visualprogramming.net,Visual live-programming environment for interactive media and installations.,tool,,,,true,creative-coding|installation|generative-art|interaction-design|3d-real-time|projection-mapping|experience-design,,,false
+vvvv,https://vvvv.org/,Visual live-programming environment for interactive media and installations.,tool,,,,true,creative-coding|installation|generative-art|interaction-design|3d-real-time|projection-mapping|experience-design,,,false
 Max (Cycling ’74),https://cycling74.com,"Visual programming environment for music, audio and interactive media.",tool,,Cycling ’74,,false,sound-music-tech|creative-coding|interaction-design|installation|physical-computing|generative-art|experience-design,,,false
 Notch,https://www.notch.one,Real-time graphics tool used for live events and interactive installations.,tool,,,,false,3d-real-time|motion-design|installation|projection-mapping|experience-design|generative-art|production,,,false
 Blender,https://www.blender.org,"Free, open-source 3D creation suite.",tool,,,,true,3d-real-time|motion-design|technical-art|spatial-xr|generative-art|game-design|architecture-spatial|product-design,,,false
@@ -34,9 +33,9 @@ Houdini,https://www.sidefx.com,Procedural 3D and VFX software by SideFX.,tool,,S
 Unity,https://unity.com,"Real-time 3D engine used for games, XR and interactive installations.",tool,,,,true,game-design|3d-real-time|spatial-xr|interaction-design|installation|technical-art|experience-design|ai,,,false
 cables.gl,https://cables.gl,Browser-based visual programming tool for real-time WebGL graphics.,tool,,,,true,creative-coding|generative-art|web-development|3d-real-time|motion-design|interaction-design|data-visualisation,,,false
 nannou,https://nannou.cc,Open-source creative coding framework for Rust.,library,,,,true,creative-coding,,,true
-MediaPipe,https://ai.google.dev/edge/mediapipe/solutions/guide,"Google’s on-device ML solutions for pose, hand and face tracking, widely used in interactive work.",library,,,,true,ai|interaction-design,,,true
-Runway,https://runwayml.com,Generative AI video and image tools for artists and designers.,tool,,,,false,ai|machine-learning|motion-design|generative-art|graphic-design|creative-direction,,,false
-Interaction Design Foundation,https://www.interaction-design.org,Online courses and an open encyclopedia of interaction design.,community,,,,false,interaction-design|service-design,,,true
+MediaPipe,https://developers.google.com/edge/mediapipe/solutions,"Google’s on-device ML solutions for pose, hand and face tracking, widely used in interactive work.",library,,,,true,ai|interaction-design,,,true
+Runway,https://runway.com/,Generative AI video and image tools for artists and designers.,tool,,,,false,ai|machine-learning|motion-design|generative-art|graphic-design|creative-direction,,,false
+Interaction Design Foundation,https://ixdf.org/,Online courses and an open encyclopedia of interaction design.,community,,,,false,interaction-design|service-design,,,true
 Rhizome ArtBase,https://artbase.rhizome.org,Rhizome’s archive of born-digital artworks.,archive,,,,true,research|ai,,,true
 Archive of Digital Art (ADA),https://www.digitalartarchive.at,Research archive documenting digital art since the 1960s.,archive,,,,true,research,,,true
 Dezeen,https://www.dezeen.com,"Architecture and design magazine, with frequent coverage of interactive and immersive work.",magazine,,,daily,true,experience-design|installation,,,true
@@ -86,10 +85,10 @@ Rhino and Grasshopper,https://www.rhino3d.com,"3D modelling software with Grassh
 A-Frame,https://aframe.io,Web framework for building WebXR experiences with HTML.,tool,,,,true,spatial-xr|web-development|3d-real-time|creative-coding|interaction-design|experience-design,,,false
 Babylon.js,https://www.babylonjs.com,Open-source web 3D and WebXR engine.,tool,,,,true,3d-real-time|web-development|spatial-xr|game-design|creative-coding|interaction-design,,,false
 PlayCanvas,https://playcanvas.com,Open-source WebGL/WebGPU engine with a browser-based editor.,tool,,,,true,3d-real-time|web-development|game-design|spatial-xr|interaction-design,,,false
-Lens Studio,https://ar.snap.com/lens-studio,Snap’s tool for building AR lenses for Snapchat and Spectacles.,tool,,Snap Inc.,,true,spatial-xr|interaction-design|3d-real-time|ai|motion-design|technical-art|experience-design,,,false
+Lens Studio,https://lensstudio.com/,Snap’s tool for building AR lenses for Snapchat and Spectacles.,tool,,Snap Inc.,,true,spatial-xr|interaction-design|3d-real-time|ai|motion-design|technical-art|experience-design,,,false
 Spline,https://spline.design,Browser-based 3D design tool for interactive web scenes.,tool,,,,false,3d-real-time|ui-ux-design|interaction-design|web-development|motion-design|product-design,,,false
 Rive,https://rive.app,"Tool for interactive, state-driven animations for apps, web and games.",tool,,,,false,motion-design|ui-ux-design|interaction-design|game-design|web-development|product-design,,,false
-Cavalry,https://cavalry.scenegroup.co,Procedural 2D animation software.,tool,,Scene Group,,false,motion-design|generative-art|graphic-design|data-visualisation,,,false
+Cavalry,https://cavalry.studio/en/,Procedural 2D animation software.,tool,,Scene Group,,false,motion-design|generative-art|graphic-design|data-visualisation,,,false
 ProtoPie,https://www.protopie.io,"Prototyping tool for interactions using sensors, hardware and multiple devices.",tool,,,,false,interaction-design|ui-ux-design|product-design|design-engineering|physical-computing,,,false
 ComfyUI,https://www.comfy.org,Node-based interface for running and chaining image and video generation models.,tool,,,,true,ai|machine-learning|generative-art|motion-design|graphic-design|technical-art,,,false
 Hugging Face,https://huggingface.co,"Hub for open machine-learning models, datasets and demos.",tool,,,,true,ai|machine-learning|research|creative-coding,,,false

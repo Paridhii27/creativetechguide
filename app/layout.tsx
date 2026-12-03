@@ -6,7 +6,7 @@ import "./globals.css";
 import { SECTIONS } from "@/lib/types";
 import { cookieLens, getGeoCached } from "@/lib/lens-server";
 import { getCurrentUser } from "@/lib/db/profiles";
-import { myLayerCount } from "@/lib/db/mylayer";
+import { myLayerCount, isAdmin } from "@/lib/db/mylayer";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import LensSwitch from "@/components/LensSwitch";
 import NavLink from "@/components/NavLink";
@@ -19,7 +19,7 @@ import { DuotoneFilters } from "@/components/ui/DuotoneFilters";
 import { NavBar } from "@/components/ui/NavBar";
 import { PillLink } from "@/components/ui/primitives";
 import { VIEW_MODE_SCRIPT } from "@/lib/theme";
-import { Analytics } from "@vercel/analytics/next";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { jsonLdScript, SITE_DESCRIPTION, SITE_NAME, siteUrl, TAB_NAME } from "@/lib/seo";
 
@@ -68,7 +68,7 @@ function UserIcon() {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [lens, geo, user, layerCount] = await Promise.all([cookieLens(), getGeoCached(), getCurrentUser(), myLayerCount()]);
+  const [lens, geo, user, layerCount, admin] = await Promise.all([cookieLens(), getGeoCached(), getCurrentUser(), myLayerCount(), isAdmin()]);
   return (
     <html
       lang="en"
@@ -165,7 +165,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </span>
           </p>
         </footer>
-        <Analytics />
+        <SiteAnalytics admin={admin} />
         <SpeedInsights />
       </body>
     </html>

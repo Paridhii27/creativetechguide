@@ -68,13 +68,21 @@ function runs<T extends Groupable>(entries: T[], lens: Lens, band: (e: T) => Ban
   if (entries.length === 0) return [];
   if (query?.trim()) return [{ key: "search", title: `Matches for “${query.trim()}”`, period: String(entries.length), items: entries }];
   const groups: IndexGroupSpec<T>[] = [];
+  let lastBand = "";
+  // A band can come round again (a running event sorts between two past ones), and each run needs its own key.
+  const seen = new Map<string, number>();
   for (const e of entries) {
     const bucket = byRelevance ? bucketOf(e, lens) : 2;
     const b = band(e);
-    const key = `${bucket}:${b.key}`;
+    const bandId = `${bucket}:${b.key}`;
     const last = groups[groups.length - 1];
-    if (last?.key === key) last.items.push(e);
+    if (last && lastBand === bandId) last.items.push(e);
     else {
+      const n = (seen.get(bandId) ?? 0) + 1;
+      seen.set(bandId, n);
+      lastBand = bandId;
+      // The repeat number goes in the middle: callers read the bucket from the start and the band from the end.
+      const key = n === 1 ? bandId : `${bucket}:${n}:${b.key}`;
       const prefix = byRelevance ? BUCKET_TITLE(lens, bucket) : "";
       groups.push({ key, title: prefix ? (b.title ? `${prefix} · ${b.title.toLowerCase()}` : prefix) : b.title, period: b.period, items: [e] });
     }
@@ -140,5 +148,11 @@ export function groupByLetter<T extends Groupable & { title: string }>(
     join(n - 2, out[n - 1]);
     out.pop();
   }
+  // Merged ranges are renamed above, so make sure two never end up with the same key (letters out of order).
+  const used = new Set<string>();
+  out.forEach((g, i) => {
+    if (used.has(g.key)) g.key = `${g.key}:${i}`;
+    used.add(g.key);
+  });
   return out;
 }

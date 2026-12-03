@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:rls": "vitest run tests/rls.test.ts",
     "seed": "tsx scripts/seed.ts",
+    "archive-expired": "tsx scripts/archive-expired.ts",
     "make-admin": "tsx scripts/make-admin.ts",
     "db:push": "npx supabase db push"
   },

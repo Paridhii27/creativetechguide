@@ -1,9 +1,9 @@
 title,url,summary,event_kind,city,country,is_remote,recurring,venue,disciplines,organisation,start_date,end_date
-Ars Electronica Festival,https://ars.electronica.art/festival/,"Annual festival for art, technology and society in Linz.",festival,Linz,Austria,false,true,,installation|ai|research,Ars Electronica,,
+Ars Electronica Festival,https://ars.electronica.art/festival/,"Annual festival for art, technology and society in Linz.",festival,Linz,Austria,false,true,,installation|ai|research,Ars Electronica,2027-09-08,2027-09-12
 MUTEK Montréal,https://montreal.mutek.org,Festival of digital creativity and electronic music.,festival,Montreal,Canada,false,true,Quartier des spectacles,sound-music-tech|installation,,2027-08-24,2027-08-29
 Sónar+D,https://sonar.es,Creativity and technology conference held alongside Sónar festival.,conference,Barcelona,Spain,false,true,,sound-music-tech|ai|experience-design,,,
 Dutch Design Week,https://ddw.nl,Annual design event across Eindhoven including graduation shows.,festival,Eindhoven,Netherlands,false,true,,experience-design|research,,,
-SIGGRAPH,https://www.siggraph.org,Conference on computer graphics and interactive techniques; location varies by year.,conference,,,false,true,,spatial-xr|generative-art|research,,,
+SIGGRAPH,https://www.siggraph.org,Conference on computer graphics and interactive techniques; location varies by year.,conference,Anaheim,United States,false,true,,spatial-xr|generative-art|research,,2027-08-08,2027-08-12
 Serendipity Arts Festival,https://www.serendipityarts.org/#festival,Multidisciplinary arts festival held annually in Goa.,festival,Goa,India,false,true,,installation|experience-design|sound-music-tech,Serendipity Arts Foundation,2026-12-13,2026-12-20
 Kochi-Muziris Biennale,https://www.kochimuzirisbiennale.org,International contemporary art biennale in Kochi.,exhibition,Kochi,India,false,true,,installation|research,,,
 India Art Fair,https://indiaartfair.in,Annual art fair in New Delhi with a growing programme of digital and new-media work.,exhibition,New Delhi,India,false,true,"NSIC Exhibition Grounds, Okhla",installation|ai,,2027-02-04,2027-02-07
@@ -26,7 +26,7 @@ Signal Festival,https://www.signalfestival.com,"Prague festival of light, projec
 Node Forum for Digital Arts,https://nodeforum.org,"Frankfurt event of workshops, talks and exhibitions around vvvv and digital art.",festival,Frankfurt,Germany,false,true,,creative-coding|installation,,,
 Scopitone,https://stereolux.org/scopitone,Nantes festival of digital arts and electronic music by Stereolux.,festival,Nantes,France,false,true,,installation|sound-music-tech,,,
 WRO Media Art Biennale,https://wrocenter.pl,Wrocław biennale of media art.,exhibition,Wrocław,Poland,false,true,,installation|research,,,
-Mapping Festival,https://mappingfestival.ch,Geneva festival of audiovisual and digital art.,festival,Geneva,Switzerland,false,true,,projection-mapping|sound-music-tech,,,
+Mapping Festival,https://mappingfestival.com/,Geneva festival of audiovisual and digital art.,festival,Geneva,Switzerland,false,true,,projection-mapping|sound-music-tech,,,
 Venice Immersive,https://www.labiennale.org/en/cinema,Immersive and XR section of the Venice Film Festival.,festival,,Italy,false,true,,spatial-xr|experience-design,,,
 IDFA DocLab,https://www.idfa.nl,Amsterdam documentary festival’s programme of interactive and immersive storytelling.,festival,Amsterdam,Netherlands,false,true,,spatial-xr|experience-design,,,
 Elektra,https://www.elektramontreal.ca,Montreal international digital art festival and biennial.,festival,Montreal,Canada,false,true,,installation|generative-art,,,
@@ -34,13 +34,13 @@ SXSW,https://www.sxsw.com,"Austin conference and festival spanning tech, film, m
 ACM CHI Conference,https://sigchi.org/conferences/,"The main academic conference on human–computer interaction, in a different city each year.",conference,,,false,true,,interaction-design|research,,,
 "TEI Conference (Tangible, Embedded and Embodied Interaction)",https://tei.acm.org,ACM conference on tangible and embodied interaction.,conference,,,false,true,,physical-computing|interaction-design|research,,,
 Interaction Week (IxDA),https://ixda.org,Annual interaction design conference by the Interaction Design Association.,conference,,,false,true,,interaction-design,,,
-SIGGRAPH Asia,https://asia.siggraph.org,Asia edition of the computer graphics and interactive techniques conference.,conference,,,false,true,,generative-art|spatial-xr|research,,,
+SIGGRAPH Asia,https://asia.siggraph.org,Asia edition of the computer graphics and interactive techniques conference.,conference,Tokyo,Japan,false,true,Tokyo International Forum,generative-art|spatial-xr|research,,2027-11-30,2027-12-03
 Game Developers Conference (GDC),https://gdconf.com,San Francisco conference for game developers.,conference,San Francisco,United States,false,true,,game-design,,,
 MUTEK Mexico,https://mexico.mutek.org,Mexico City edition of the festival of digital creativity and electronic music.,festival,Mexico City,Mexico,false,true,,sound-music-tech|installation,,,
 MUTEK Tokyo,https://tokyo.mutek.org,Tokyo edition of MUTEK.,festival,Tokyo,Japan,false,true,,sound-music-tech|installation,,,
 FILE Festival,https://file.org.br,São Paulo electronic language international festival.,festival,São Paulo,Brazil,false,true,,installation|creative-coding,,,
 Bienal Sesc_Videobrasil,https://site.videobrasil.org.br,São Paulo biennial focused on art from the Global South.,exhibition,São Paulo,Brazil,false,true,,research|installation,,,
-Lagos Biennial,https://lagosbiennial.org,Contemporary art biennial in Lagos.,exhibition,Lagos,Nigeria,false,true,,installation|research,,,
+Lagos Biennial,https://lagos-biennial.org/,Contemporary art biennial in Lagos.,exhibition,Lagos,Nigeria,false,true,,installation|research,,,
 Sharjah Biennial,https://www.sharjahart.org/sharjah-biennial,Biennial of contemporary art run by Sharjah Art Foundation.,exhibition,Sharjah,United Arab Emirates,false,true,,installation|research,Sharjah Art Foundation,,
 India Design ID,https://www.indiadesignid.com,"New Delhi design week for interiors, products and design.",exhibition,New Delhi,India,false,true,,experience-design,,,
 UXINDIA,https://www.ux-india.org,India’s long-running international conference on user experience design.,conference,,India,false,true,,interaction-design|service-design,,,
@@ -150,7 +150,7 @@ MAC Digital Festival,https://maclima.pe/#mac-digital,Digital art festival at MAC
 BIENALSUR,https://www.bienalsur.org/en,"International contemporary art biennial based in Buenos Aires, with venues in many places; the sixth edition runs during 2027–2028.",exhibition,Buenos Aires,Argentina,false,true,,installation|research,,,
 EVA Exposición de Videojuegos Argentina,https://expoeva.com,Argentine video game event organised by the developers’ association ADVA; the 2026 edition ran 21 to 24 October.,conference,Buenos Aires,Argentina,false,true,,game-design,,,
 Encuentro Fase,https://encuentrofase.com.ar,"Argentine gathering on digital culture, interactive art and video games.",festival,,Argentina,false,true,,game-design|installation,,,
-gamescom latam,https://latam.gamescom.global,Games industry business event for Latin America.,conference,,Brazil,false,true,,game-design,,,
+gamescom latam,https://latam.gamescom.global,Games industry business event for Latin America.,conference,São Paulo,Brazil,false,true,Distrito Anhembi,game-design,,2027-04-22,2027-04-25
 Festival Amazônia Mapping,https://www.amazoniamapping.com,"Festival linking visual art, technology and urban space since 2013; the site shows the 2024 edition.",festival,Belém,Brazil,false,true,,projection-mapping|installation,,,
 Novas Frequências,https://www.novasfrequencias.com,Experimental music and sound festival.,festival,,Brazil,false,true,,sound-music-tech,,,
 Bienal do Mercosul,https://www.bienalmercosul.art.br,Visual arts biennial in Porto Alegre; the 14th edition ran from March to June 2025.,exhibition,Porto Alegre,Brazil,false,true,,installation|research,,,
