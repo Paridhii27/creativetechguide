@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>Your sign-in link</title>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+  <!-- The site's Blueprint colours. -->
+</head>
+<body style="margin:0; padding:0; background-color:#eef3fc;">
+  <div style="display:none; max-height:0; overflow:hidden;">One click and you're in. No password needed.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eef3fc" style="background-color:#eef3fc;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px; background-color:#fcfcfc; border:1px solid #d4dcf0; font-family:Helvetica,Arial,sans-serif; font-size:15px; line-height:1.6; color:#3449b2; text-align:left;">
+          <tr>
+            <td style="padding:32px 32px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td valign="bottom">
+                    <h1 style="margin:0; font-family:'Black Han Sans','Arial Black',Arial,sans-serif; font-weight:400; font-size:48px; line-height:1; color:#3449b2;">Hi,</h1>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:16px 32px 28px;">
+              <p style="margin:0 0 20px; font-size:17px;">Here's your sign-in link. No password to remember.</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" bgcolor="#3449b2" style="background-color:#3449b2; border-radius:999px;">
+                    <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email" style="display:block; padding:15px 24px; font-size:16px; font-weight:bold; color:#fcfcfc; text-decoration:none;">Sign in &rarr;</a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:12px 0 0; font-size:13px; text-align:center; color:#5869bf;">The link works once and expires after a short while.</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:18px 32px; border-top:1px solid #d4dcf0; font-size:12px; color:#5869bf;">
+              Didn't ask for this? You can safely ignore it.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

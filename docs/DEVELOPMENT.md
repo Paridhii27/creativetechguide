@@ -39,8 +39,10 @@ Requires Node 20+ (this machine has Node 22 at `~/.local/node/bin`; run `export 
    - *Site URL*: your production URL, e.g. `https://<app>.vercel.app` (Supabase falls back to this when a redirect isn't allowed, which is how localhost links end up in emails).
    - *Redirect URLs*: `https://<app>.vercel.app/**`, `http://localhost:3000/**`, and for preview deployments `https://*-<vercel-team-slug>.vercel.app/**`.
 4. **Supabase → Authentication → Emails:** the built-in mailer only delivers to members of your Supabase organisation and only a few emails an hour. Before inviting other people, add custom SMTP (e.g. Resend or Postmark, both have free tiers).
-5. Recommended: in *Authentication → Emails → Magic Link*, change the link to
-   `<a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=magiclink">Sign in</a>`.
+5. Recommended: set up the two email templates in *Authentication → Emails*, both with the subject `Your sign-in link to the Map of Creative Technology`. The files are not applied automatically.
+   - *Confirm signup* (first-time users): [`supabase/templates/sign-in.html`](../supabase/templates/sign-in.html), the link plus a welcome.
+   - *Magic Link* (returning users): [`supabase/templates/sign-in-returning.html`](../supabase/templates/sign-in-returning.html), just the link.
+   Their link is `{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email`.
    `.RedirectTo` is already `https://<the domain you signed in from>/auth/callback?next=…`, and `/auth/callback` accepts `token_hash`. With the default template, a link only works in the same browser that asked for it (PKCE), so opening it in a phone's mail app fails.
 
 ## Scripts

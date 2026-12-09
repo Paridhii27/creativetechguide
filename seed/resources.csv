@@ -213,3 +213,19 @@ Abragames,https://www.abragames.org,Association of Brazilian game development co
 Plataforma Arte y Medios,https://arteymedios.org,"Spanish-language archive on art, science and technologies.",archive,,,,,research,,,true
 Hipermedula,https://hipermedula.org,"Ibero-American cultural platform listing calls, news and events.",directory,,,,,research,,,true
 Radartes,https://www.radartes.org,Cultural data platform with an opportunity search and residency listings.,directory,,,,,research,,,true
+GameDev India,https://gamedev.in,"Volunteer-run community for game creators in India since 2009, with game jams, meetups and showcases.",community,,,,,game-design,,India,true
+Indieconnect,https://www.indieconnect.in,"Online home for Indian indie game developers to find game jams, form teams and show their games.",community,,,,,game-design,,India,true
+BharatXR,https://bharatxr.co,Indian AR/VR and spatial computing community running hackathons and WebXR learning.,community,,,,,spatial-xr|web-development,,India,true
+DataMeet,https://datameet.org,Community of data science and open data enthusiasts in India.,community,,,,,data-visualisation|research,,India,true
+VizChitra,https://vizchitra.com,Community-curated data visualisation gathering and network based around Bengaluru.,community,,,,,data-visualisation,Bengaluru,India,false
+DesignUp,https://designup.io,Design community with a decade of conferences and talks on design practice.,community,,,,,ui-ux-design|product-design,,India,true
+D'source,https://www.dsource.in,"Free-to-browse design learning resource with courses, case studies and videos, sponsored by India's Ministry of Education.",library,,,,,product-design|interaction-design|graphic-design,,India,true
+Impart,https://imp-art.org,Online platform on South Asia's art and cultural histories.,library,,,,,research,,India,true
+Indian Memory Project,https://indianmemoryproject.com,Online archive tracing the history of South Asia through family photographs.,archive,,,,,research,,India,true
+Tasveer Ghar,http://www.tasveerghar.net,Digital archive of South Asian popular visual culture.,archive,,,,,research|graphic-design,,India,true
+Archive of Indian Music,https://archiveofindianmusic.org,Non-profit digitising rare gramophone recordings of Indian music for open listening.,archive,,,,,sound-music-tech|research,Bengaluru,India,false
+The Gyaan Project (formerly Audiogyan),https://www.thegyaanproject.com,"Kedar Nimkar's podcast of conversations with Indian designers, artists and thinkers, running since 2016.",podcast,,,,,research|graphic-design,,India,true
+AI4Bharat,https://ai4bharat.iitm.ac.in,"IIT Madras lab building open-source datasets, models and tools for Indian languages.",tool,,,,,ai|machine-learning|research,Chennai,India,false
+Bhashini,https://bhashini.gov.in,Government of India language technology platform for translation and speech across Indian languages.,tool,,,,,ai|machine-learning,,India,true
+Ek Type,https://ektype.in,"Type collective's fonts across many Indian scripts, including free and open-source families.",library,,,,,graphic-design|web-development,,India,true
+Creative Gaga,https://www.creativegaga.com,Indian creative community and design magazine.,magazine,,,,,graphic-design,,India,true
