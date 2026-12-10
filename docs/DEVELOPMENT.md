@@ -54,12 +54,13 @@ Requires Node 20+ (this machine has Node 22 at `~/.local/node/bin`; run `export 
 | `npm run test:rls` | RLS tests only; creates and deletes throwaway users on your project |
 | `npm run seed` | load `seed/*.csv` (idempotent, matches on URL) |
 | `npm run make-admin -- <email>` | promote a user |
-| `npm run archive-expired` | dry run: list open calls and jobs past their deadline, and programmes with passed rounds; `-- --apply` makes the changes |
+| `npm run archive-expired` | dry run: list open calls and jobs past their deadline, events that are over, and programmes with passed rounds; `-- --apply` makes the changes |
+| `npm run check-links` | dry run: visit every public entry's link and list the dead ones; `-- --apply` archives them |
 | `npm run typecheck` / `lint` | |
 
 ## Archiving expired entries
 
-`scripts/archive-expired.ts` archives approved public open calls (`data.deadline`) and jobs (`data.closes_at`) once the date is over in every time zone. Programmes are not archived: passed application rounds get `passed: true` and `needs_next_cycle` is set once none is still ahead. Archived entries leave the Map, including for people who saved them.
+`scripts/archive-expired.ts` archives approved public open calls (`data.deadline`), jobs (`data.closes_at`) and events (`data.end_date`, or `start_date` when there is no end date) once the date is over in every time zone. An exhibition with no end date counts as still on. Programmes are not archived: passed application rounds get `passed: true` and `needs_next_cycle` is set once none is still ahead. Archived entries leave the Map, including for people who saved them.
 
 `.github/workflows/archive-expired.yml` runs it daily with `--apply`. It needs two repository secrets (GitHub → Settings → Secrets and variables → Actions): `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. A manual run (Actions → Archive expired entries → Run workflow) is a dry run unless you tick *apply*.
 

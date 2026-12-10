@@ -57,6 +57,12 @@ describe("groupByDeadline", () => {
     expect(g.map((x) => x.title)).toEqual(["No closing date", "Closed"]);
   });
 
+  it("treats an exhibition with no end date as on now once it has opened", () => {
+    const labels = { ...DEFAULT_BAND_LABELS, ongoing: "On now" };
+    const g = groupByDeadline([e("2025-06-01", "Japan", { event_kind: "exhibition" }), e("2025-06-02", "Japan", { event_kind: "festival" })], GLOBAL_LENS, { now, labels });
+    expect(g.map((x) => x.title)).toEqual(["On now", "Past"]);
+  });
+
   it("puts started-but-not-ended events under the ongoing label", () => {
     const labels = { ...DEFAULT_BAND_LABELS, week: "This week", ongoing: "On now" };
     const g = groupByDeadline([e("2026-11-20", "Germany", { end_date: "2026-11-30" }), e("2026-11-01", "Germany", { end_date: "2026-11-10" })], GLOBAL_LENS, { now, labels });

@@ -7,8 +7,8 @@ import { Tag } from "./primitives";
  * Deadline coloured by urgency (all modes): >30 days ink, <30 days accent outline,
  * <7 days solid accent. Past and unknown dates are muted.
  */
-export function DeadlineMark({ date, label = "Deadline", event, endDate, className = "" }: { date: string | null; label?: string; event?: boolean; endDate?: string | null; className?: string }) {
-  const c = dateChip({ date, label, event, endDate });
+export function DeadlineMark({ date, label = "Deadline", event, endDate, openEnded, className = "" }: { date: string | null; label?: string; event?: boolean; endDate?: string | null; openEnded?: boolean; className?: string }) {
+  const c = dateChip({ date, label, event, endDate, openEnded });
   const tone = c.tone === "week" ? "solid" : c.tone === "month" ? "accent" : c.tone === "later" ? "outline" : "muted";
   return (
     <Tag tone={tone} title={date ? `${label}: ${formatDate(date)}` : undefined} className={`${c.tone === "past" ? "line-through" : ""} ${className}`}>

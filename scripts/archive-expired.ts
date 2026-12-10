@@ -1,5 +1,5 @@
 /**
- * Archive open calls and jobs past their deadline; mark passed programme rounds (see lib/archive-expired.ts).
+ * Archive open calls and jobs past their deadline and events that are over; mark passed programme rounds (see lib/archive-expired.ts).
  *   npm run archive-expired               dry run: list what would change, write nothing
  *   npm run archive-expired -- --apply    make the changes
  * Run daily by .github/workflows/archive-expired.yml.
@@ -13,7 +13,7 @@ config({ path: ".env.local", quiet: true });
 
 function describe(c: ExpiryChange): string {
   const where = c.entry.url ? `  ${c.entry.url}` : "";
-  if (c.kind === "archive") return `archive    ${c.date}  ${c.entry.type === "job" ? "job      " : "open call"}  ${c.entry.title}${where}`;
+  if (c.kind === "archive") return `archive    ${c.date}  ${(c.entry.type === "opportunity" ? "open call" : c.entry.type).padEnd(9)}  ${c.entry.title}${where}`;
   const what = [
     c.newlyPassed.length ? `mark passed: ${c.newlyPassed.join(", ")}` : null,
     c.needsNextCycle !== c.entry.needs_next_cycle ? (c.needsNextCycle ? "flag for next cycle's dates" : "clear next-cycle flag") : null,

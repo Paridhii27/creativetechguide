@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { daysUntil } from "@/lib/dates";
+import { daysUntil, isOpenEnded } from "@/lib/dates";
 import { getEntriesByIds } from "@/lib/db/entries";
 import { entryPicture } from "@/lib/icon";
 import { DEFAULT_BAND_LABELS, groupByDeadline, type BandLabels } from "@/lib/index-groups";
@@ -77,7 +77,7 @@ export default async function EntryIndex({
             const swatch = entrySwatch(e);
             const pic = entryPicture(e);
             const endDate = typeof e.data.end_date === "string" ? e.data.end_date : null;
-            const over = e.type === "event" ? (endDate ?? e.key_date) : e.key_date;
+            const over = e.type === "event" ? (endDate ?? (isOpenEnded(e.data) ? null : e.key_date)) : e.key_date;
             const past = !!over && daysUntil(over) < 0;
             const extra = e.disciplines.length - MAX_DISCIPLINES;
             return (
@@ -111,7 +111,7 @@ export default async function EntryIndex({
                     {isDemo && <Tag tone="muted">Demo</Tag>}
                   </>
                 }
-                status={<DeadlineMark date={e.key_date} label={dateLabelFor(e.type) ?? "Date"} event={e.type === "event"} endDate={endDate} />}
+                status={<DeadlineMark date={e.key_date} label={dateLabelFor(e.type) ?? "Date"} event={e.type === "event"} endDate={endDate} openEnded={isOpenEnded(e.data)} />}
                 meta={
                   <>
                     {lens.kind !== "global" && !isTool(e) && <EligibilityTag relevance={placeRelevance(e, lens)} place={lens.label} />}

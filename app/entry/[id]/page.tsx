@@ -14,7 +14,7 @@ import UnreviewedLink from "@/components/UnreviewedLink";
 import { getCurrentUser } from "@/lib/db/profiles";
 import { getUserState, isAdmin } from "@/lib/db/mylayer";
 import { getDisciplines, getEntriesByIds, getEntry, getRelatedEntries, getToolResources } from "@/lib/db/entries";
-import { formatDate } from "@/lib/dates";
+import { formatDate, isOpenEnded } from "@/lib/dates";
 import { entryJsonLd, isIndexable, jsonLdScript, SHARE_IMAGE, SITE_NAME } from "@/lib/seo";
 import { entryPicture } from "@/lib/icon";
 import { resolveLens } from "@/lib/lens-server";
@@ -236,7 +236,7 @@ export default async function EntryPage({ params, searchParams }: { params: Prom
           {locationLabel(e, { all: true }) && <LocationLabel className="mt-4">{locationLabel(e, { all: true })}</LocationLabel>}
 
           <div className="mt-6 flex flex-wrap gap-1.5">
-            {dateLabel && <DeadlineChip date={e.key_date} label={dateLabel} event={e.type === "event"} endDate={endDate} />}
+            {dateLabel && <DeadlineChip date={e.key_date} label={dateLabel} event={e.type === "event"} endDate={endDate} openEnded={isOpenEnded(d)} />}
             <EligibilityBadge entry={e} lens={lens} />
             {!isPublic && <Tag tone="muted">{e.visibility === "private" ? "Private" : ""} {humanize(e.status)}</Tag>}
             {e.title.startsWith("[Demo]") && <Tag tone="muted">Demo</Tag>}
@@ -296,7 +296,7 @@ export default async function EntryPage({ params, searchParams }: { params: Prom
             <div className="mt-4 flex flex-col gap-3">
               {dateLabel && (
                 <AnnotationBox title={dateLabel} swatch={1}>
-                  <DeadlineChip date={e.key_date} label={dateLabel} event={e.type === "event"} endDate={endDate} />
+                  <DeadlineChip date={e.key_date} label={dateLabel} event={e.type === "event"} endDate={endDate} openEnded={isOpenEnded(d)} />
                 </AnnotationBox>
               )}
               {!isTool(e) && (e.city || e.country || e.is_remote) && (

@@ -229,3 +229,20 @@ AI4Bharat,https://ai4bharat.iitm.ac.in,"IIT Madras lab building open-source data
 Bhashini,https://bhashini.gov.in,Government of India language technology platform for translation and speech across Indian languages.,tool,,,,,ai|machine-learning,,India,true
 Ek Type,https://ektype.in,"Type collective's fonts across many Indian scripts, including free and open-source families.",library,,,,,graphic-design|web-development,,India,true
 Creative Gaga,https://www.creativegaga.com,Indian creative community and design magazine.,magazine,,,,,graphic-design,,India,true
+AXIS Web,https://www.axismag.jp/,"Japanese design magazine covering design, technology, art and architecture (in Japanese).",magazine,,,,,product-design|research,Tokyo,Japan,true
+Bijutsu Techo,https://bijutsutecho.com/,"Japanese art portal with news, reviews, interviews and exhibition listings (in Japanese).",magazine,,,,,research|installation,Tokyo,Japan,true
+NiEW,https://niewmedia.com/en/,"Culture media from Japan covering art, music, film and fashion across Asia.",magazine,,,,,sound-music-tech|installation,Tokyo,Japan,true
+Tokyo Art Sphere,https://www.tokyoartsphere.com/en/,"Guide to exhibitions, light art and projection mapping events across Japan.",directory,,,,,projection-mapping|installation,Tokyo,Japan,true
+Design+ (Monthly Design),https://design.co.kr/,Korean design platform run by Design Press and Monthly Design magazine (in Korean).,magazine,,,,,graphic-design|product-design,Seoul,South Korea,true
+ARTouch,https://artouch.com/,"Taiwanese art news and criticism, with features on art and AI (in Chinese).",magazine,,,,,research|installation,Taipei,Taiwan,true
+Art & Market,https://www.artandmarket.net/,"Essays, reviews and interviews on art in Southeast Asia.",magazine,,,,,research,Singapore,Singapore,true
+Design Anthology,https://design-anthology.com/,"Magazine documenting design, architecture and art across Asia Pacific.",magazine,,,,,architecture-spatial|product-design,Hong Kong,Hong Kong,true
+Qiita,https://qiita.com/,Japanese platform where developers share technical notes and tutorials.,community,,,,true,web-development|ai,Tokyo,Japan,true
+Switch Science,https://www.switch-science.com/,"Japanese maker electronics developer and distributor for Arduino, Raspberry Pi, M5Stack and sensors.",tool,,,,,physical-computing|robotics,Tokyo,Japan,true
+Clip Studio Paint,https://www.clipstudio.net/en/,"Drawing and animation software from Japan, widely used for illustration and comics.",tool,,,,false,motion-design|graphic-design,Tokyo,Japan,true
+Cocos,https://www.cocos.com/en,"Cross-platform engine and toolchain for 2D, 3D and XR interactive content.",tool,,,,,game-design|3d-real-time|spatial-xr,Xiamen,China,true
+LayaAir,https://layaair.com/,"Open-source engine from China for 2D, 3D, VR and AR (in Chinese).",tool,,,,,game-design|3d-real-time,Beijing,China,true
+PaddlePaddle,https://www.paddlepaddle.org.cn/,Open-source deep learning platform from Baidu.,library,,Baidu,,true,machine-learning|ai,Beijing,China,true
+ModelScope,https://modelscope.cn/,"Open model community for finding, trying and sharing machine learning models.",library,,,,,machine-learning|ai,Hangzhou,China,true
+EasyEDA,https://easyeda.com/,"Browser-based circuit design, simulation and PCB layout tool.",tool,,,,true,physical-computing,Shenzhen,China,true
+Sipeed,https://sipeed.com/,"Open-source hardware including edge AI cameras, RISC-V boards and FPGA boards.",tool,,,,,physical-computing|machine-learning|robotics,Shenzhen,China,true

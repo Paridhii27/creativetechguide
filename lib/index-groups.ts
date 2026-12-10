@@ -1,4 +1,4 @@
-import { daysUntil } from "./dates";
+import { daysUntil, isOpenEnded } from "./dates";
 import { placeRelevance } from "./relevance";
 import type { Entry, Lens } from "./types";
 
@@ -46,7 +46,7 @@ function dateBand(e: Groupable, now: Date, labels: BandLabels): Band {
   const year = iso.slice(0, 4);
   if (n < 0) {
     const end = typeof e.data?.end_date === "string" ? e.data.end_date : null;
-    if (labels.ongoing && end && daysUntil(end, now) >= 0) return { key: "ongoing", title: labels.ongoing, period: "Now" };
+    if (labels.ongoing && (end ? daysUntil(end, now) >= 0 : isOpenEnded(e.data))) return { key: "ongoing", title: labels.ongoing, period: "Now" };
     return { key: `past-${year}`, title: labels.past, period: year };
   }
   if (n < 7) return { key: "week", title: labels.week, period: "7 days" };

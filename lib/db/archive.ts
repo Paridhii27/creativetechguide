@@ -7,7 +7,7 @@ import { EXPIRING_TYPES, type ExpiryCandidate, type ExpiryChange } from "../arch
 
 const PAGE = 1000;
 
-/** Every approved public open call, job and programme. Private entries are their owner's business. */
+/** Every approved public open call, job, event and programme. Private entries are their owner's business. */
 export async function listExpiryCandidates(db: SupabaseClient): Promise<ExpiryCandidate[]> {
   const all: ExpiryCandidate[] = [];
   for (let from = 0; ; from += PAGE) {

@@ -27,18 +27,24 @@ export interface DateChipInfo {
   rel: string | null;
 }
 
+/** An exhibition with an opening date and no closing date (often a permanent one) stays on once it opens. */
+export function isOpenEnded(data: Record<string, unknown> | undefined): boolean {
+  return data?.event_kind === "exhibition" && !data.end_date;
+}
+
 /**
  * What the date chip on a card says. Deadlines (jobs, open calls, programmes) "close"; an event has no
  * closing date, so a start that has passed reads "Ongoing until…" / "Ended…" / "Started…", never "Closed".
  */
-export function dateChip(o: { date: string | null; label: string; event?: boolean; endDate?: string | null }, now = new Date()): DateChipInfo {
-  const { date, label, event, endDate } = o;
+export function dateChip(o: { date: string | null; label: string; event?: boolean; endDate?: string | null; openEnded?: boolean }, now = new Date()): DateChipInfo {
+  const { date, label, event, endDate, openEnded } = o;
   if (!date) return { tone: "none", text: event ? "Dates TBA" : `${label}: unknown`, rel: null };
   const u = urgency(date, now);
   if (!event) return u === "past" ? { tone: "past", text: `Closed ${formatDate(date)}`, rel: null } : { tone: u, text: `${label} ${formatDate(date)}`, rel: relativeDays(date, now) };
   if (u !== "past") return { tone: u, text: `${label} ${formatDate(date)}`, rel: relativeDays(date, now) };
   if (endDate && daysUntil(endDate, now) >= 0) return { tone: "none", text: `Ongoing until ${formatDate(endDate)}`, rel: null };
   if (endDate) return { tone: "none", text: `Ended ${formatDate(endDate)}`, rel: null };
+  if (openEnded) return { tone: "none", text: `Ongoing since ${formatDate(date)}`, rel: null };
   return { tone: "none", text: `Started ${formatDate(date)}`, rel: null };
 }
 

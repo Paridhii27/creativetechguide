@@ -6,8 +6,8 @@ import { placeRelevance } from "@/lib/relevance";
 import { isTool, type Entry, type Lens } from "@/lib/types";
 
 /** Deadline coloured by urgency (DESIGN.md): >30 days ink, <30 accent outline, <7 solid accent. */
-export function DeadlineChip({ date, label = "Deadline", event, endDate }: { date: string | null; label?: string; event?: boolean; endDate?: string | null }) {
-  return <DeadlineMark date={date} label={label} event={event} endDate={endDate} />;
+export function DeadlineChip({ date, label = "Deadline", event, endDate, openEnded }: { date: string | null; label?: string; event?: boolean; endDate?: string | null; openEnded?: boolean }) {
+  return <DeadlineMark date={date} label={label} event={event} endDate={endDate} openEnded={openEnded} />;
 }
 
 /** "Based in X / Open to X / Eligibility unclear" for the viewer's lens. Nothing in the Global lens. */

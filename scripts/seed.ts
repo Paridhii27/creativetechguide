@@ -121,6 +121,11 @@ async function main() {
 
   const events = read("events.csv");
   for (const r of events) {
+    // An organiser can be an entry added through the website, so it isn't in organisations.csv.
+    if (r.organisation && !orgIds.has(r.organisation)) {
+      const found = await must(db.from("entries").select("id").eq("type", "organisation").eq("visibility", "public").eq("title", r.organisation).limit(1).maybeSingle(), "organiser lookup");
+      if (found) orgIds.set(r.organisation, (found as { id: string }).id);
+    }
     await upsertEntry({
       type: "event", title: r.title, url: r.url, summary: str(r.summary), is_remote: bool(r.is_remote) ?? false,
       disciplines: list(r.disciplines), ...geo(r.city, r.country),

@@ -2,12 +2,15 @@
  * Which entries have expired, and what to change about them. Pure: reads and writes live in lib/db/archive.ts.
  *   open calls  archived once data.deadline has passed
  *   jobs        archived once data.closes_at has passed
+ *   events      archived once data.end_date has passed (start_date for a one-off with no end date);
+ *               an exhibition with no end date is still on, so it stays
  *   programmes  never archived: passed rounds get `passed: true`, and needs_next_cycle is set once no dated
  *               round is still ahead (and cleared again when new dates are added)
  */
+import { isOpenEnded } from "./dates";
 import type { EntryType, Status } from "./types";
 
-export const EXPIRING_TYPES = ["opportunity", "job", "program"] as const satisfies readonly EntryType[];
+export const EXPIRING_TYPES = ["opportunity", "job", "event", "program"] as const satisfies readonly EntryType[];
 
 export interface ExpiryCandidate {
   id: string;
@@ -46,8 +49,13 @@ function isDate(s: string): boolean {
 
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
-/** The single date after which an open call or job is over; "" when it has none. */
-const closingDate = (type: EntryType, data: Record<string, unknown>) => text(type === "opportunity" ? data.deadline : type === "job" ? data.closes_at : undefined);
+/** The single date after which an open call, job or event is over; "" when it has none. */
+function closingDate(type: EntryType, data: Record<string, unknown>): string {
+  if (type === "opportunity") return text(data.deadline);
+  if (type === "job") return text(data.closes_at);
+  if (type === "event") return text(data.end_date) || (isOpenEnded(data) ? "" : text(data.start_date));
+  return "";
+}
 
 type Round = Record<string, unknown>;
 const rounds = (data: Record<string, unknown>): Round[] => (Array.isArray(data.application_deadlines) ? (data.application_deadlines as Round[]) : []);
@@ -59,7 +67,7 @@ export function planExpiry(entries: ExpiryCandidate[], on = today()): ExpiryPlan
   const plan: ExpiryPlan = { changes: [], unreadable: [] };
   for (const entry of entries) {
     if (entry.status !== "approved") continue;
-    if (entry.type === "opportunity" || entry.type === "job") {
+    if (entry.type === "opportunity" || entry.type === "job" || entry.type === "event") {
       const date = closingDate(entry.type, entry.data);
       if (date && !isDate(date)) plan.unreadable.push({ entry, value: date });
       else if (isPast(date, on)) plan.changes.push({ kind: "archive", entry, date });

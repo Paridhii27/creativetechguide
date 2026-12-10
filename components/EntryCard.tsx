@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { isOpenEnded } from "@/lib/dates";
 import { DeadlineChip, EligibilityBadge, dateLabelFor, locationLabel } from "./Badges";
 import { entryPicture } from "@/lib/icon";
 import { entrySwatch, tintVar } from "@/lib/swatch";
@@ -56,7 +57,7 @@ export default function EntryCard({ entry: e, lens, orgName, actions, saved, fro
         )}
       </div>
       <div className="col-start-2 flex flex-wrap items-start gap-1.5 sm:col-start-auto sm:max-w-56 sm:flex-col sm:items-end">
-        {dateLabel && <DeadlineChip date={e.key_date} label={dateLabel} event={e.type === "event"} endDate={typeof e.data.end_date === "string" ? e.data.end_date : null} />}
+        {dateLabel && <DeadlineChip date={e.key_date} label={dateLabel} event={e.type === "event"} endDate={typeof e.data.end_date === "string" ? e.data.end_date : null} openEnded={isOpenEnded(e.data)} />}
         <EligibilityBadge entry={e} lens={lens} />
       </div>
       {/* Last, so on phones the buttons get the row's full width; from sm they sit under the text.

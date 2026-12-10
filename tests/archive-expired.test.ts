@@ -44,13 +44,31 @@ describe("open calls and jobs", () => {
     expect(plan(entry({ data: { closes_at: "2026-01-01" } }))).toEqual([]);
   });
   it("leaves other types and unapproved entries alone", () => {
-    expect(plan(entry({ type: "event", data: { start_date: "2026-01-01", end_date: "2026-01-02" } }))).toEqual([]);
+    expect(plan(entry({ type: "resource", data: { deadline: "2026-01-01" } }))).toEqual([]);
     for (const status of ["draft", "pending_review", "rejected", "archived"] as const) expect(plan(entry({ status, data: { deadline: "2026-01-01" } }))).toEqual([]);
   });
   it.each(["30 November 2026", "2026-11", "2026-02-30", "2026-13-01"])("reports %s instead of guessing", (deadline) => {
     const p = planExpiry([entry({ data: { deadline } })], ON);
     expect(p.changes).toEqual([]);
     expect(p.unreadable).toMatchObject([{ value: deadline }]);
+  });
+});
+
+describe("events", () => {
+  const event = (data: Record<string, unknown>) => plan(entry({ type: "event", data }));
+  it("archives an event once its end date has passed", () => {
+    expect(event({ start_date: "2026-11-01", end_date: "2026-12-01" })).toMatchObject([{ kind: "archive", date: "2026-12-01" }]);
+  });
+  it("archives a one-off with only a start date once that day has passed", () => {
+    expect(event({ event_kind: "meetup", start_date: "2026-11-01" })).toMatchObject([{ kind: "archive" }]);
+  });
+  it.each([
+    ["still running", { start_date: "2026-11-01", end_date: ON }],
+    ["not started", { start_date: "2027-01-01" }],
+    ["an exhibition with no end date", { event_kind: "exhibition", start_date: "2024-02-09" }],
+    ["undated", { event_kind: "festival" }],
+  ])("keeps an event that is %s", (_, data) => {
+    expect(event(data)).toEqual([]);
   });
 });
 
